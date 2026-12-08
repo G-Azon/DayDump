@@ -1,0 +1,20 @@
+# Secrets
+.env
+.env.*
+
+# Python Venv
+venv/
+.venv/
+
+# History
+.history
+
+# Python Temp File
+__pycache__/
+*.py[cod]
+
+# Temp Files
+data/weather_data.json
+
+# System Files
+.DS_Store
