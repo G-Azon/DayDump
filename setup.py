@@ -6,24 +6,28 @@ from pathlib import Path
 def create_venv_and_install_packages(directory: Path):
     subprocess.run([sys.executable, "-m", "venv", directory / "venv"])
     if sys.platform == 'linux':
-        subprocess.run([directory / "venv/bin/pip", "install", "-r", "requirements.txt"])
+        subprocess.run([directory / "venv/bin/pip", "install", "-r", directory / "requirements.txt"], check=True)
     elif sys.platform == 'win32':
-        subprocess.run([directory / "venv/Scripts/pip.exe", "install", "-r", "requirements.txt"])
+        subprocess.run([directory / "venv/Scripts/pip.exe", "install", "-r", directory / "requirements.txt"], check=True)
+    else:
+        print("The setup doesn't work with your system.")
+        input("Press enter to close the setup...")
+        exit
 
 def open_configuration_guide():
     url = "https://github.com/G-Azon/DayDump#configuration"
     webbrowser.open(url)
 
 def main():
-    if Path(__file__).parent == 'DayDump':
+    if Path(__file__).parent.name == 'DayDump':
         daydump_dir = Path('.')
     elif Path('DayDump').exists():
         daydump_dir = Path('DayDump')
     else:
-        subprocess.run(["git", "pull", "https://github.com/G-Azon/DayDump.git"])
+        subprocess.run(["git", "clone", "https://github.com/G-Azon/DayDump.git"])
         daydump_dir = Path('DayDump')
 
-    print("Creating python virtual environement and installing packages...", end="\r")
+    print("Creating python virtual environement and installing packages...")
     create_venv_and_install_packages(daydump_dir)
     print("Creating python virtual environement and installing packages... Done.")
 
