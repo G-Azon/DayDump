@@ -3,12 +3,12 @@ import sys
 import webbrowser
 from pathlib import Path
 
-def create_venv_and_install_packages(directory: Path):
-    subprocess.run([sys.executable, "-m", "venv", directory / "venv"])
+def create_venv_and_install_packages(main_dir: Path):
+    subprocess.run([sys.executable, "-m", "venv", main_dir / "venv"])
     if sys.platform == 'linux':
-        subprocess.run([directory / "venv/bin/pip", "install", "-r", directory / "requirements.txt"], check=True)
+        subprocess.run([main_dir / "venv/bin/pip", "install", "-r", main_dir / "requirements.txt"], check=True)
     elif sys.platform == 'win32':
-        subprocess.run([directory / "venv/Scripts/pip.exe", "install", "-r", directory / "requirements.txt"], check=True)
+        subprocess.run([main_dir / "venv/Scripts/pip.exe", "install", "-r", main_dir / "requirements.txt"], check=True)
     else:
         print("The setup doesn't work with your system.")
         input("Press enter to close the setup...")
@@ -17,6 +17,17 @@ def create_venv_and_install_packages(directory: Path):
 def open_configuration_guide():
     url = "https://github.com/G-Azon/DayDump#configuration"
     webbrowser.open(url)
+
+def create_dummy_env(main_dir: Path):
+    dummy_env_content = """
+NTFY_CHANNEL = https://ntfy/DayDump
+NTFY_TOKEN = 
+USERNAME = John Doe
+USER_CITY = New York
+USER_COUNTRYCODE = US
+"""
+    with open(main_dir / ".env", "w") as file:
+        file.write(dummy_env_content)
 
 def main():
     if sys.version_info < (3, 10):
@@ -34,6 +45,10 @@ def main():
     print("Creating python virtual environement and installing packages...")
     create_venv_and_install_packages(daydump_dir)
     print("Creating python virtual environement and installing packages... Done.")
+
+    print("Creating a dummy .env file...")
+    create_dummy_env(daydump_dir) if not Path(daydump_dir / ".env").exists() else None
+    print("Creating a dummy .env file... Done.")
 
     input("Press Enter to open the configuration guide...")
     open_configuration_guide()
