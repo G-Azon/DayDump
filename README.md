@@ -1,6 +1,6 @@
 # DayDump
 
-**Your personal daily weather assistant.**
+**Your personal daily assistant.**
 
 DayDump is a Python-based assistant designed to provide useful daily updates.
 
@@ -30,6 +30,17 @@ Built with Python, it uses weather data from Open-Meteo and notification service
 - [Git](https://git-scm.com/)
 - [Ollama](https://ollama.com/)
 
+<details open>
+<summary>Installation via setup</summary>
+
+### You just have to download [setup.py](setup.py) and execute it with Python.
+You still need to have the [Requirements](#requirements) installed on your computer.
+
+</details>
+
+<details>
+<summary>Manual Installation</summary>
+
 ### Clone the repository
 
 ```bash
@@ -49,6 +60,8 @@ source venv/bin/activate
 ```bash
 pip install -r requirements.txt
 ```
+
+</details>
 
 ## Configuration
 
