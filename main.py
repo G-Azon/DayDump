@@ -73,7 +73,7 @@ def pull_model(model):
 
 def main():
     Cmd.clear()
-    load_dotenv()
+    load_dotenv(override=True)
     USERNAME = os.getenv('USERNAME')
 
     pull_model(TEXT2TEXT_MODEL)

@@ -20,7 +20,7 @@ def open_configuration_guide():
 
 def create_dummy_env(main_dir: Path):
     dummy_env_content = """
-NTFY_CHANNEL = https://ntfy/DayDump
+NTFY_CHANNEL = https://ntfy.sh/DayDump
 NTFY_TOKEN = 
 USERNAME = John Doe
 USER_CITY = New York
