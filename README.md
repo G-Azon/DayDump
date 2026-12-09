@@ -25,10 +25,11 @@ Built with Python, it uses weather data from Open-Meteo and notification service
 
 ### Requirements
 
-- [Python](https://www.python.org/)
-- pip
-- [Git](https://git-scm.com/)
-- [Ollama](https://ollama.com/)
+- **[Python](https://www.python.org/) [>= 3.10](#python-compatibility)**
+- **Internet connection**
+- **[Git](https://git-scm.com/)**
+- **[Ollama](https://ollama.com/)**
+- **[A subscribed ntfy channel](https://docs.ntfy.sh/subscribe/phone/)**
 
 <details open>
 <summary>Installation via setup</summary>
@@ -86,6 +87,12 @@ venv/bin/python main.py
 ```
 
 Once you are in the console type `help`.
+
+## Python compatibility
+
+DayDump is developed with **Python 3.13**
+
+Python 3.10 is the theoretical minimum version based on the project's dependencies. Compatibility with older versions has not been tested.
 
 ## License
 

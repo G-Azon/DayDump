@@ -19,6 +19,10 @@ def open_configuration_guide():
     webbrowser.open(url)
 
 def main():
+    if sys.version_info < (3, 10):
+        print("Python 3.10 or higher is required.")
+        exit()
+
     if Path(__file__).parent.name == 'DayDump':
         daydump_dir = Path('.')
     elif Path('DayDump').exists():
