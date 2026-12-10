@@ -12,7 +12,7 @@ def create_venv_and_install_packages(main_dir: Path):
     else:
         print("The setup doesn't work with your system.")
         input("Press enter to close the setup...")
-        exit
+        exit()
 
 def open_configuration_guide():
     url = "https://github.com/G-Azon/DayDump#configuration"
@@ -50,8 +50,11 @@ def main():
     create_dummy_env(daydump_dir) if not Path(daydump_dir / ".env").exists() else None
     print("Creating a dummy .env file... Done.")
 
-    input("Press Enter to open the configuration guide...")
-    open_configuration_guide()
+    if input("Open the configuration guide [y/n] ? ").lower() == "y":
+        open_configuration_guide()
+
+    input("Press enter to close the setup...")
+    exit()
 
 if __name__ == "__main__":
     main()

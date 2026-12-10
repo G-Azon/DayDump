@@ -1,3 +1,9 @@
+<div>
+
+[![Buy Me A Coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/g_azon)
+
+</div>
+
 # DayDump
 
 **Your personal daily assistant.**
@@ -49,6 +55,8 @@ git clone https://github.com/G-Azon/DayDump.git
 cd DayDump
 ```
 
+or you can download the repo manually with [this link](https://github.com/G-Azon/DayDump/archive/refs/heads/main.zip) and extract it.
+
 ### Create a virtual environment
 
 ```bash
@@ -66,17 +74,37 @@ pip install -r requirements.txt
 
 ## Configuration
 
-Create a `.env` file in the project root directory.
+`setup.py` should automatically create a dummy `.env` file in the project's root directory. If it doesn't
+
+<details open>
+<summary>If it does</summary>
 
 Configure the following environment variables:
 
 | Variable | Description |
 |---|---|
-| `NTFY_CHANNEL` | ntfy notification channel |
+| `NTFY_CHANNEL` | ntfy topic to subscribe to |
 | `NTFY_TOKEN` | ntfy authentication token (optional when using a channel without authentication) |
-| `USERNAME` | User name |
-| `USER_CITY` | User's city |
-| `USER_COUNTRYCODE` | User's country code |
+| `USERNAME` | Your name |
+| `USER_CITY` | Your city |
+| `USER_COUNTRYCODE` | Your country code (example : US, FR, ES, GB, DE) |
+
+</details>
+
+<details>
+<summary>It it doesn't</summary>
+
+Create and `.env` file in the project's root directory and add the following variables:
+
+| Variable | Description |
+|---|---|
+| `NTFY_CHANNEL` | ntfy topic to subscribe to |
+| `NTFY_TOKEN` | ntfy authentication token (optional when using a channel without authentication) |
+| `USERNAME` | Your name |
+| `USER_CITY` | Your city |
+| `USER_COUNTRYCODE` | Your country code (example : US, FR, ES, GB, DE) |
+
+</details>
 
 **Important:** Never share your `.env` file or commit it to Git.
 
@@ -97,3 +125,9 @@ Python 3.10 is the theoretical minimum version based on the project's dependenci
 ## License
 
 This project is licensed under the [MIT License](LICENSE).
+
+<div align="center">
+
+[![Discord](https://cdn.prod.website-files.com/6257adef93867e50d84d30e2/66e3d74e9607e61eeec9c91b_Logo.svg)](https://discord.gg/fAQJYVZRjw) | [![Buy Me A Coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/g_azon)
+
+</div>
