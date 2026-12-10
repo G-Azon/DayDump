@@ -92,7 +92,7 @@ Configure the following environment variables:
 </details>
 
 <details>
-<summary>It it doesn't</summary>
+<summary>If it doesn't</summary>
 
 Create and `.env` file in the project's root directory and add the following variables:
 
