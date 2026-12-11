@@ -11,6 +11,7 @@ from core.config import *
 
 class Weather:
     def save_weather_data(weather_data: dict, debug: bool = False):
+        os.makedirs("data", exist_ok=True)
         print(f"{LOG_LEVEL[5]} Opening json file...", end="\r") if debug else None
         with open('data/weather_data.json', "w") as json_file:
             print(f"{LOG_LEVEL[5]} Opening json file... Done.") if debug else None

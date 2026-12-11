@@ -115,6 +115,7 @@ def main():
             print("Available commands :")
             print("- morning_dump : Start the dump of the morning")
             print("- cleanup : Delete unused ai model from your computer")
+            print("- lsvar: List all variables currently in memory. Use '--all' to include every variable.")
             print("- help : Show this message")
             print("- clear : Clear the console")
             print("- reload : Reload the script (use this after editing the code to apply changes)")
@@ -134,6 +135,11 @@ def main():
                     removed_list.append(name_model)
                     ollama.delete(name_model)
             print(f"{LOG_LEVEL[0]} Removed {len(removed_list)} models : {removed_list}")
+
+        elif command[0] == 'lsvar':
+            for name, value in globals().copy().items():
+                if not name.startswith('__') or "--all" in command:
+                    print(f"{name} = {value}\n")
 
         elif command[0] == 'clear':
             Cmd.clear()
