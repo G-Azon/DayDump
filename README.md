@@ -38,7 +38,7 @@ Built with Python, it uses weather data from Open-Meteo and notification service
 - **[A subscribed ntfy channel](https://docs.ntfy.sh/subscribe/phone/)**
 
 <details open>
-<summary>Installation via setup</summary>
+<summary>Installation via setup.py</summary>
 
 ### You just have to download [setup.py](setup.py) and execute it with Python.
 You still need to have the [Requirements](#requirements) installed on your computer.
@@ -61,13 +61,17 @@ or you can download the repo manually with [this link](https://github.com/G-Azon
 
 ```bash
 python3 -m venv venv
-source venv/bin/activate
 ```
 
 ### Install dependencies
 
+**Linux** & **macOS**:
 ```bash
-pip install -r requirements.txt
+venv/bin/pip install -r requirements.txt
+```
+**Windows**:
+```batch
+venv/Scripts/pip.exe install -r requirements.txt
 ```
 
 </details>
@@ -110,11 +114,32 @@ Create and `.env` file in the project's root directory and add the following var
 
 ## Usage
 
+<details open>
+<summary>Start via start.py</summary>
+
+### You just have to run [start.py](start.py) with Python.
+
+Make sure you've completed the [installation](#installation) section.
+
+</details>
+
+<details>
+<summary>Start manually</summary>
+
+Run the following commands in the project's root directory.
+
+**Linux** & **macOS**:
 ```bash
 venv/bin/python main.py
 ```
+**Windows**:
+```batch
+venv/Scripts/python.exe main.py
+```
 
 Once you are in the console type `help`.
+
+</details>
 
 ## Python compatibility
 
