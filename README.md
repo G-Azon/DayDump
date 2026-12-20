@@ -40,7 +40,8 @@ Built with Python, it uses weather data from Open-Meteo and notification service
 <details open>
 <summary>Installation via setup.py</summary>
 
-### You just have to download [setup.py](setup.py) and execute it with Python.
+<big>**You just have to download [setup.py](setup.py) and execute it with Python.**</big>
+
 You still need to have the [Requirements](#requirements) installed on your computer.
 
 </details>
@@ -117,7 +118,7 @@ Create and `.env` file in the project's root directory and add the following var
 <details open>
 <summary>Start via start.py</summary>
 
-### You just have to run [start.py](start.py) with Python.
+<big>**You just have to run [start.py](start.py) with Python.**</big>
 
 Make sure you've completed the [installation](#installation) section.
 
