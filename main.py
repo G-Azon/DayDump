@@ -71,6 +71,23 @@ def pull_model(model):
                     last_percent = percent
     print(f"{LOG_LEVEL[0]} {model} is pulled.")
 
+def check_version():
+    actual_version_sha = subprocess.run(['git', 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip()
+    r = requests.get("https://api.github.com/repos/G-Azon/DayDump/commits")
+    github_commit_log = r.json()
+
+    if not actual_version_sha == github_commit_log[0]['sha']:
+        try:
+            i = 0
+            while True:
+                if actual_version_sha == github_commit_log[i]['sha']:
+                    break
+                else:
+                    i += 1
+            print(f"{LOG_LEVEL[4]} Your version is {i} commits behind. Please update.")
+        except IndexError:
+            print(f"{LOG_LEVEL[2]} We couldn't determine whether your version is up to date.")
+
 def main():
     Cmd.clear()
     load_dotenv(override=True)
@@ -97,6 +114,7 @@ def main():
     requests.post(url, f"DayDump is set on this channel for {USERNAME}", headers=headers)
 
     print(pyfiglet.figlet_format('DayDump', 'standard'))
+    check_version()
     print(f"{LOG_LEVEL[2]} Type 'help' to see the list of available commands.")
 
     while True:
@@ -110,6 +128,7 @@ def main():
             trigger.set()
             success.wait()
             print(f"{LOG_LEVEL[0]} {command[0]} executed in {round(time.time() - start_time, 3)}s")
+            success.clear()
 
         elif command[0] == 'help':
             print("Available commands :")

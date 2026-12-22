@@ -2,6 +2,9 @@ import subprocess
 import sys
 import webbrowser
 from pathlib import Path
+import os
+
+import requests
 
 def create_venv_and_install_packages(main_dir: Path):
     subprocess.run([sys.executable, "-m", "venv", main_dir / "venv"])
@@ -29,6 +32,27 @@ USER_COUNTRYCODE = US
     with open(main_dir / ".env", "w") as file:
         file.write(dummy_env_content)
 
+def update():
+    actual_version_sha = subprocess.run(['git', 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip()
+    r = requests.get("https://api.github.com/repos/G-Azon/DayDump/commits")
+    github_commit_log = r.json()
+
+    if not actual_version_sha == github_commit_log[0]['sha']:
+        try:
+            i = 0
+            while True:
+                if actual_version_sha == github_commit_log[i]['sha']:
+                    break
+                else:
+                    i += 1
+            print(f"Your version is {i} commits behind. We are updating it...")
+            subprocess.run(['git', 'pull', 'origin', 'main'])
+        except IndexError:
+            print(f"We couldn't determine whether your version is up to date.")
+
+    if actual_version_sha == github_commit_log[0]['sha']:
+        print("Your DayDump version is up to date.")
+
 def main():
     if sys.version_info < (3, 10):
         print("Python 3.10 or higher is required.")
@@ -36,6 +60,7 @@ def main():
 
     if Path(__file__).parent.name == 'DayDump':
         daydump_dir = Path('.')
+        update()
     elif Path('DayDump').exists():
         daydump_dir = Path('DayDump')
     else:
