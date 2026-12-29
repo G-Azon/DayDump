@@ -2,7 +2,7 @@ import json
 from datetime import datetime
 import collections
 import os
-import time
+from pathlib import Path
 
 import ollama
 
@@ -11,17 +11,19 @@ from core.config import *
 
 class Weather:
     def save_weather_data(weather_data: dict, debug: bool = False):
-        os.makedirs("data", exist_ok=True)
+        os.makedirs(CACHE_DIRECTORY, exist_ok=True)
+        cache_dir = Path(CACHE_DIRECTORY)
         print(f"{LOG_LEVEL[5]} Opening json file...", end="\r") if debug else None
-        with open('data/weather_data.json', "w") as json_file:
+        with open(cache_dir / "weather_data.json", "w") as json_file:
             print(f"{LOG_LEVEL[5]} Opening json file... Done.") if debug else None
             print(f"{LOG_LEVEL[5]} Saving json in the file...", end="\r") if debug else None
             json.dump(weather_data, json_file, indent=4)
             print(f"{LOG_LEVEL[5]} Saving json in the file... Done.") if debug else None
 
     def load_weather_data(debug: bool = False) -> dict:
+        cache_dir = Path(CACHE_DIRECTORY)
         print(f"{LOG_LEVEL[5]} Opening json file...", end="\r") if debug else None
-        with open('data/weather_data.json', "r") as json_file:
+        with open(cache_dir / "weather_data.json", "r") as json_file:
             print(f"{LOG_LEVEL[5]} Opening json file... Done.") if debug else None
             print(f"{LOG_LEVEL[5]} Extracting json from the file...", end="\r") if debug else None
             weather_data = json.load(json_file)

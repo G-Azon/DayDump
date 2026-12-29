@@ -1,6 +1,11 @@
 from colorama import Fore, init
 init()
 
+MORNING_DUMP_START_TIME = "8:00" # The time must be in the following format : "{hour}:{minute}"
+
+REFRESH_DELAY = 1800 # In seconds.
+
+CACHE_DIRECTORY = "./data"
 
 ADDITIONAL_TRANSLATION = False
 

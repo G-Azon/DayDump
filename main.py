@@ -23,8 +23,8 @@ def morning_dump_thread():
         if stop_event.is_set():
             break
 
-        if ((datetime.now().hour == 8
-             and datetime.now().minute == 0
+        if ((datetime.now().hour == datetime.strptime(MORNING_DUMP_START_TIME, "%H:%M").hour
+             and datetime.now().minute == datetime.strptime(MORNING_DUMP_START_TIME, "%H:%M").minute
              and datetime.now().second == 0)
             or trigger.is_set()):
             latitude, longitude, timezone = openMeteoApi.get_coordinate_and_timezone(os.getenv("USER_CITY"), os.getenv("USER_COUNTRYCODE"))
@@ -33,21 +33,21 @@ def morning_dump_thread():
                 Weather.save_weather_data(weather_data, debug = trigger.is_set())
             else:
                 weather_data = Weather.load_weather_data(debug = trigger.is_set())
-                threading.Thread(target=actualize_weather_data_in_30m).start()
+                threading.Thread(target=actualize_weather_data_later).start()
             Dump.morning_dump(weather_data, debug = trigger.is_set())
             trigger.clear()
             success.set()
 
         time.sleep(1)
 
-def actualize_weather_data_in_30m():
+def actualize_weather_data_later():
     time.sleep(1800)
     latitude, longitude, timezone = openMeteoApi.get_coordinate_and_timezone(os.getenv("USER_CITY"), os.getenv("USER_COUNTRYCODE"))
     weather_data = openMeteoApi.get_weather_data(latitude, longitude, timezone)
     if 'error' not in weather_data:
         Weather.save_weather_data(weather_data)
     else:
-        threading.Thread(target=actualize_weather_data_in_30m).start()
+        threading.Thread(target=actualize_weather_data_later).start()
 
 stop_event = threading.Event()
 trigger = threading.Event()
@@ -134,7 +134,6 @@ def main():
             print("Available commands :")
             print("- morning_dump : Start the dump of the morning")
             print("- cleanup : Delete unused ai model from your computer")
-            print("- lsvar: List all variables currently in memory. Use '--all' to include every variable.")
             print("- help : Show this message")
             print("- clear : Clear the console")
             print("- reload : Reload the script (use this after editing the code to apply changes)")
@@ -154,11 +153,6 @@ def main():
                     removed_list.append(name_model)
                     ollama.delete(name_model)
             print(f"{LOG_LEVEL[0]} Removed {len(removed_list)} models : {removed_list}")
-
-        elif command[0] == 'lsvar':
-            for name, value in globals().copy().items():
-                if not name.startswith('__') or "--all" in command:
-                    print(f"{name} = {value}\n")
 
         elif command[0] == 'clear':
             Cmd.clear()
