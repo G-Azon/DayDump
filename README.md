@@ -148,6 +148,12 @@ DayDump is developed with **Python 3.13**
 
 Python 3.10 is the theoretical minimum version based on the project's dependencies. Compatibility with older versions has not been tested.
 
+## AI usage
+
+DayDump was developed entirely by me. I used AI to help me learn how to code, so my code may not be perfect and might look AI-generated.
+
+AI also helped me write the README and some other text in English.
+
 ## License
 
 This project is licensed under the [MIT License](LICENSE).
